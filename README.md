@@ -25,7 +25,7 @@
 <br />
 
 <a href="https://ornitorank.me" id="product-demo">
-  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-demo.gif" alt="OrnitoRank AI Search Intelligence Demo" width="760" />
+  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-demo.webp" alt="OrnitoRank AI Search Intelligence Demo" width="840" />
 </a>
 
 <p>
