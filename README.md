@@ -24,14 +24,15 @@
 
 <br />
 
-<a href="https://ornitorank.me/ornitorank-hero.mp4" id="product-demo">
-  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/demo-poster.png" alt="OrnitoRank AI Search Intelligence — Watch Full 1080p 24fps Demo" width="840" />
+<a href="https://ornitorank.me" id="product-demo">
+  <img src="assets/ornitorank-demo.webp" alt="OrnitoRank AI Search Intelligence Demo" width="860" />
 </a>
 
 <p>
   <sub>
-    Click above to watch the original full <strong>1080p 24fps walkthrough (20s)</strong> ·
-    Run a 60-second live domain audit at <a href="https://ornitorank.me"><strong>ornitorank.me</strong></a>
+    Live 60-second domain diagnostics &amp; 10,500-brand AI readiness index at
+    <a href="https://ornitorank.me"><strong>ornitorank.me</strong></a>
+    · <a href="https://ornitorank.me/ornitorank-hero.mp4">Open full 1080p MP4</a>
   </sub>
 </p>
 
@@ -258,7 +259,7 @@ ornitorank/
 │   ├── ISSUE_TEMPLATE/         # Bug & feature request templates
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml        # Automated pytest matrix (Python 3.11 & 3.12)
-├── assets/                     # Dual-theme logos, vector architecture diagrams, demo poster & social card
+├── assets/                     # Dual-theme logos, vector architecture, autoplaying HD demo & social card
 ├── benchmarks/
 │   └── state-of-ai-search-2026/
 │       ├── REPORT.md           # Full benchmark methodology & empirical breakdown
