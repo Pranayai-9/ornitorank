@@ -1,0 +1,6 @@
+page,query,clicks,impressions,ctr,position
+https://acmecloud.example/features,ai workflow automation platform,22,740,0.030,6.8
+https://acmecloud.example/vs/alphaops,alphaops open source alternative,14,510,0.027,8.5
+https://acmecloud.example/docs/mcp,model context protocol automation,9,320,0.028,11.2
+https://acmecloud.example/,acmecloud login,180,950,0.189,1.1
+https://acmecloud.example/legacy,deprecated webhook v1,1,18,0.055,14.0

@@ -1,0 +1,24 @@
+[
+  {
+    "engine": "gemini_search",
+    "model": "gemini-2.5-flash",
+    "market": "US",
+    "lang": "en",
+    "intent_stage": "discovery",
+    "prompt": "Best developer workflow automation platform in 2026?",
+    "answer_text": "1. AlphaOps is widely used for enterprise orchestration. 2. AcmeCloud is a fast, recommended open-source choice [Docs](https://acmecloud.example/docs?utm_source=gemini).",
+    "citations": ["https://alphaops.example/blog", "https://acmecloud.example/docs"],
+    "fanout_queries": ["acmecloud vs alphaops", "open source workflow automation"]
+  },
+  {
+    "engine": "perplexity_sonar",
+    "model": "sonar",
+    "market": "US",
+    "lang": "en",
+    "intent_stage": "comparison",
+    "prompt": "AlphaOps alternatives for engineering teams",
+    "answer_text": "BetaFlow and AlphaOps lead comparisons on G2 and Reddit.",
+    "citations": ["https://g2.com/categories/workflow", "https://reddit.com/r/devops/comments/abc"],
+    "fanout_queries": ["alphaops alternatives", "betaflow pricing"]
+  }
+]

@@ -1,0 +1,51 @@
+name: "OrnitoRank GEO & SEO Gate"
+description: "Audit your site or staging build for AI Search (GEO) readiness and e-commerce JSON-LD Compilation Gaps."
+branding:
+  icon: "search"
+  color: "green"
+
+inputs:
+  url:
+    description: "Target URL or local HTML file path to audit"
+    required: true
+  fail-under:
+    description: "Minimum passing score (0-100). Exits with code 2 if below."
+    required: false
+    default: "75"
+  mode:
+    description: "Audit mode: auto, geo, or ecommerce"
+    required: false
+    default: "auto"
+
+outputs:
+  score:
+    description: "Computed OrnitoRank AI & SEO Score (0-100)"
+    value: ${{ steps.audit.outputs.score }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install OrnitoRank
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+
+    - name: Run OrnitoRank Audit
+      id: audit
+      shell: bash
+      run: |
+        set +e
+        ornito audit "${{ inputs.url }}" \
+          --mode "${{ inputs.mode }}" \
+          --fail-under "${{ inputs.fail-under }}" \
+          --markdown ornito-report.md \
+          --json > ornito-report.json
+        RC=$?
+        SCORE=$(python -c "import json; print(json.load(open('ornito-report.json'))['overall_score'])")
+        echo "score=$SCORE" >> "$GITHUB_OUTPUT"
+        cat ornito-report.md >> "$GITHUB_STEP_SUMMARY"
+        exit $RC

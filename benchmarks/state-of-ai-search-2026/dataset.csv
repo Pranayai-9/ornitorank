@@ -1,0 +1,61 @@
+domain,name,cohort,status,http_status,overall_score,grade,search_bots_blocked,training_bots_blocked,has_entity_schema,has_llms_txt,sitemap_fresh,has_ucp,hreflang_count,top_finding_codes
+stripe.com,Stripe,saas,ok,200,100,A,,,True,True,,False,89,
+linear.app,Linear,saas,ok,200,82,B,,,False,True,True,False,0,MISSING_ENTITY_SCHEMA
+vercel.com,Vercel,saas,ok,200,100,A,,,True,True,True,False,0,
+supabase.com,Supabase,saas,ok,200,100,A,,,True,True,,False,0,
+notion.so,Notion,saas,ok,200,100,A,,,True,True,,False,24,
+figma.com,Figma,saas,ok,200,100,A,,GPTBot;ClaudeBot;Google-Extended,True,False,,False,37,LLMS_TXT_MISSING
+github.com,GitHub,saas,ok,200,82,B,,,False,True,,False,8,MISSING_ENTITY_SCHEMA
+cloudflare.com,Cloudflare,saas,ok,200,100,A,,,True,True,,False,19,
+datadoghq.com,Datadog,saas,ok,200,100,A,,,True,True,,False,4,
+sentry.io,Sentry,saas,ok,200,100,A,,,True,True,,False,0,
+posthog.com,PostHog,saas,ok,200,70,C,,,False,True,,False,0,MISSING_ENTITY_SCHEMA;MISSING_TITLE;MISSING_CANONICAL
+resend.com,Resend,saas,ok,200,100,A,,,True,True,,False,0,
+clerk.com,Clerk,saas,ok,200,100,A,,,True,True,True,False,0,
+neon.tech,Neon,saas,ok,200,100,A,,,True,True,,False,0,
+fly.io,Fly.io,saas,ok,200,100,A,,,True,True,,False,0,
+railway.com,Railway,saas,ok,200,100,A,,,True,True,,False,0,
+render.com,Render,saas,ok,200,100,A,,,True,True,,False,0,
+raycast.com,Raycast,saas,ok,200,100,A,,,True,True,True,False,0,
+loom.com,Loom,saas,ok,200,100,A,,GPTBot,True,True,,False,0,
+miro.com,Miro,saas,ok,200,82,B,,,False,False,,False,18,MISSING_ENTITY_SCHEMA;LLMS_TXT_MISSING
+webflow.com,Webflow,saas,ok,200,100,A,,,True,True,,False,5,
+framer.com,Framer,saas,ok,200,82,B,,,False,True,,False,0,MISSING_ENTITY_SCHEMA
+airtable.com,Airtable,saas,ok,200,82,B,,,False,False,True,False,0,MISSING_ENTITY_SCHEMA;LLMS_TXT_MISSING
+cal.com,Cal.com,saas,ok,200,100,A,,,True,True,,False,10,
+dub.co,Dub,saas,ok,200,96,A,,,True,True,True,False,0,MISSING_CANONICAL
+openai.com,OpenAI,ai,ok,200,82,B,,,False,False,,False,70,MISSING_ENTITY_SCHEMA;LLMS_TXT_MISSING
+anthropic.com,Anthropic,ai,ok,200,100,A,,,True,False,True,False,0,LLMS_TXT_MISSING
+perplexity.ai,Perplexity,ai,ok,200,82,B,,,False,False,,False,0,MISSING_ENTITY_SCHEMA;LLMS_TXT_MISSING
+cursor.com,Cursor,ai,ok,200,100,A,,,True,True,True,False,10,
+mistral.ai,Mistral AI,ai,ok,200,100,A,,,True,True,,False,4,
+huggingface.co,Hugging Face,ai,ok,200,82,B,,,False,False,,False,0,MISSING_ENTITY_SCHEMA;LLMS_TXT_MISSING
+replicate.com,Replicate,ai,ok,200,82,B,,,False,True,,False,0,MISSING_ENTITY_SCHEMA
+together.ai,Together AI,ai,ok,200,100,A,,Google-Extended,True,True,True,False,0,
+groq.com,Groq,ai,ok,200,78,C,,,False,False,True,False,0,MISSING_ENTITY_SCHEMA;MISSING_CANONICAL;LLMS_TXT_MISSING
+cohere.com,Cohere,ai,ok,200,100,A,,,True,True,True,False,0,
+elevenlabs.io,ElevenLabs,ai,ok,200,100,A,,,True,True,,False,0,
+runwayml.com,Runway,ai,ok,200,100,A,,,True,True,True,False,6,
+langchain.com,LangChain,ai,ok,200,82,B,,,False,True,True,False,0,MISSING_ENTITY_SCHEMA
+pinecone.io,Pinecone,ai,ok,200,100,A,,,True,True,True,False,0,
+modal.com,Modal,ai,ok,200,100,A,,,True,True,True,False,0,
+allbirds.com,Allbirds,ecommerce,ok,200,82,B,,,False,True,,True,86,MISSING_ENTITY_SCHEMA
+gymshark.com,Gymshark,ecommerce,ok,200,34,F,,,False,True,,True,3,META_NOINDEX;MISSING_ENTITY_SCHEMA;MISSING_TITLE;MISSING_META_DESCRIPTION
+glossier.com,Glossier,ecommerce,ok,200,82,B,,,False,True,,True,190,MISSING_ENTITY_SCHEMA
+bombas.com,Bombas,ecommerce,blocked_waf,429,,,,,,False,,False,0,
+ruggable.com,Ruggable,ecommerce,ok,200,100,A,,,True,False,,False,13,LLMS_TXT_MISSING
+brooklinen.com,Brooklinen,ecommerce,ok,200,82,B,,,False,True,,True,0,MISSING_ENTITY_SCHEMA
+ridge.com,Ridge,ecommerce,blocked_waf,403,,,,,,True,,True,0,
+awaytravel.com,Away,ecommerce,ok,200,100,A,,,True,True,,True,4,
+huel.com,Huel,ecommerce,ok,200,100,A,,,True,False,,False,0,LLMS_TXT_MISSING
+olipop.com,OLIPOP,ecommerce,network_error,,,,,,,False,,False,0,
+chubbies.com,Chubbies,ecommerce,ok,200,100,A,,,True,True,True,True,0,
+mvmt.com,MVMT,ecommerce,ok,200,100,A,,,True,True,,True,0,
+puravidabracelets.com,Pura Vida,ecommerce,ok,200,100,A,,,True,True,,True,4,
+kyliecosmetics.com,Kylie Cosmetics,ecommerce,ok,200,82,B,,,False,True,,True,58,MISSING_ENTITY_SCHEMA
+colourpop.com,ColourPop,ecommerce,ok,200,100,A,,,True,True,,True,0,
+vuoriclothing.com,Vuori,ecommerce,ok,200,100,A,,,True,True,True,False,0,
+tentree.com,tentree,ecommerce,ok,200,82,B,,,False,True,,True,35,MISSING_ENTITY_SCHEMA
+nativecos.com,Native,ecommerce,ok,200,100,A,,,True,True,,True,0,
+drinklmnt.com,LMNT,ecommerce,ok,200,100,A,,,True,False,True,False,0,LLMS_TXT_MISSING
+stanley1913.com,Stanley 1913,ecommerce,ok,200,100,A,,,True,True,,True,195,

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.emirflux/ornitorank",
+  "title": "OrnitoRank GEO & SEO Auditor",
+  "description": "Deterministic AI Search (GEO) auditor, 6-layer Schema Compilation Gap compiler, Next.js/Shopify/WP/ikas patch generator, AI bot + referral Edge telemetry, and 14-day self-driving loop.",
+  "repository": {
+    "url": "https://github.com/emirflux/ornitorank",
+    "source": "github"
+  },
+  "websiteUrl": "https://ornitorank.me",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "ornitorank",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

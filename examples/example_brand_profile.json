@@ -1,0 +1,10 @@
+{
+  "name": "AcmeCloud",
+  "slug": "acmecloud",
+  "domain": "acmecloud.example",
+  "brand_aliases": ["AcmeCloud", "Acme Cloud"],
+  "competitors": [
+    { "name": "AlphaOps", "aliases": ["AlphaOps", "Alpha Ops"] },
+    { "name": "BetaFlow", "aliases": ["BetaFlow", "Beta Flow"] }
+  ]
+}
