@@ -24,15 +24,14 @@
 
 <br />
 
-<a href="https://ornitorank.me" id="product-demo">
-  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-demo.webp" alt="OrnitoRank AI Search Intelligence Demo" width="840" />
+<a href="https://ornitorank.me/ornitorank-hero.mp4" id="product-demo">
+  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/demo-poster.png" alt="OrnitoRank AI Search Intelligence — Watch Full 1080p 24fps Demo" width="840" />
 </a>
 
 <p>
   <sub>
-    Live 60-second domain diagnostics &amp; 10,500-brand AI readiness index at
-    <a href="https://ornitorank.me"><strong>ornitorank.me</strong></a>
-    · <a href="https://ornitorank.me/ornitorank-hero.mp4">Watch full 1080p MP4 walkthrough</a>
+    Click above to watch the original full <strong>1080p 24fps walkthrough (20s)</strong> ·
+    Run a 60-second live domain audit at <a href="https://ornitorank.me"><strong>ornitorank.me</strong></a>
   </sub>
 </p>
 
@@ -62,14 +61,13 @@ Traditional SEO suites stop at blue-link backlinks, while passive AI visibility 
 
 OrnitoRank separates deterministic technical extraction from probabilistic LLM visibility evaluation so broken metadata, blocked search crawlers, or stripped JSON-LD never reach production.
 
-```mermaid
-flowchart LR
-    A["1. AUDIT<br/>robots.txt · JSON-LD · OpenGraph<br/>hreflang · sitemap · llms.txt · UCP"] --> B["2. 6-LAYER COMPILER<br/>HTML · JSON-LD · Microdata<br/>__NEXT_DATA__ · Shopify/Woo API"]
-    B --> C["3. FRAMEWORK FIXERS<br/>Next.js TSX · Shopify Liquid<br/>WordPress PHP · ikas Patches"]
-    C --> D["4. EDGE TELEMETRY<br/>AI Crawlers + Human Referrals<br/>chatgpt.com · perplexity.ai · claude.ai"]
-    D --> E["5. 14-DAY SELF-DRIVING LOOP<br/>GSC Strike Zone (pos 4–15)<br/>1 Rolling Draft → Regression Watch"]
-    E -->|Continuous CI & Drift Check| A
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-light.svg" />
+    <img alt="OrnitoRank AI Search Intelligence Architecture" src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-dark.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -260,7 +258,7 @@ ornitorank/
 │   ├── ISSUE_TEMPLATE/         # Bug & feature request templates
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml        # Automated pytest matrix (Python 3.11 & 3.12)
-├── assets/                     # Theme-aware brand logos & README demo GIF
+├── assets/                     # Dual-theme logos, vector architecture diagrams, demo poster & social card
 ├── benchmarks/
 │   └── state-of-ai-search-2026/
 │       ├── REPORT.md           # Full benchmark methodology & empirical breakdown
@@ -292,6 +290,8 @@ ornitorank/
 ├── server.json                 # Official MCP Registry manifest
 ├── pyproject.toml              # Package metadata & entrypoints
 ├── CHANGELOG.md
+├── CITATION.cff                # Academic / AI research citation metadata
+├── CODE_OF_CONDUCT.md          # Contributor Covenant v2.1
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 └── LICENSE                     # MIT License
@@ -329,9 +329,11 @@ Visit **[ornitorank.me](https://ornitorank.me)** (`$0` MIT Open-Source · `$29/m
 
 ---
 
-## Contributing & License
+## Contributing, Citation & License
 
-Contributions, bug reports, and new framework extractors are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Contributions, bug reports, and new framework extractors are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+
+If you reference OrnitoRank or the **State of AI Search Readiness 2026 (10,500-Domain Benchmark)** dataset in research, articles, or benchmarks, please cite [CITATION.cff](CITATION.cff).
 
 Released under the **[MIT License](LICENSE)** · Copyright © 2026 OrnitoRank.
 
