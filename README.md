@@ -176,3 +176,5 @@ ornito benchmark --workers 10 --checkpoint .ornito/checkpoint.jsonl --out-dir be
 ## Hosted Cloud & Live Benchmarks
 
 Need zero-setup 24/7 Google Search Console OAuth, scheduled multi-engine visibility runs, live competitor benchmarks, and white-label client reports? Visit **[ornitorank.me](https://ornitorank.me)**.
+
+<!-- mcp-name: io.github.emirflux/ornitorank -->
