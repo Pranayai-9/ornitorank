@@ -1,15 +1,40 @@
 <div align="center">
 
-# OrnitoRank (`ornito`)
+<a href="https://ornitorank.me">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-logo-light.png" />
+    <img alt="OrnitoRank — AI Search Intelligence" src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-logo-light.png" width="320" />
+  </picture>
+</a>
 
-**Open-source Lighthouse, Deterministic Fix Compiler & Self-Driving Growth Agent for AI Search (GEO) and SEO.**
+### Open-Source AI Search Intelligence, Deterministic Schema Compiler & Self-Driving GEO Engine
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Measure, fix, and monitor how ChatGPT, Perplexity, Claude, and Google AI Overviews discover, trust, and cite your brand.**
+
+[![CI](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![MCP Ready](https://img.shields.io/badge/MCP-Stdio%20Server-10B981)](src/ornito/mcp_server.py)
-[![Website](https://img.shields.io/badge/Cloud%20%26%20Live%20Audit-ornitorank.me-16a34a)](https://ornitorank.me)
+[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-0f0d24.svg)](https://github.com/emirflux/ornitorank/releases/tag/v0.2.0)
+[![MCP 9 Tools](https://img.shields.io/badge/MCP-9%20Tools%20(stdio)-10B981.svg)](server.json)
+[![10.5K Benchmark](https://img.shields.io/badge/Audited-10%2C500%20Domains-0284c7.svg)](benchmarks/state-of-ai-search-2026/REPORT.md)
+[![Live Index](https://img.shields.io/badge/Live%20Platform-ornitorank.me-16a34a.svg)](https://ornitorank.me)
 
-*Audit AI crawler access, compile zero-hallucination JSON-LD from your actual pages, track multi-engine AI citations, and run a safety-guardrailed 14-day SEO/GEO loop — from your terminal, CI pipeline, or coding agent.*
+[Demo](#-product-demo) · [Why OrnitoRank](#-why-ornitorank) · [Architecture](#-architecture) · [Capabilities](#-core-capabilities) · [10.5K Benchmark](#-state-of-ai-search-readiness-2026-10500-brand-benchmark) · [Quick Start](#-quick-start) · [Structure](#-repository--package-structure) · [Roadmap](#-roadmap)
+
+<br />
+
+<a href="https://ornitorank.me" id="product-demo">
+  <img src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-demo.gif" alt="OrnitoRank AI Search Intelligence Demo" width="760" />
+</a>
+
+<p>
+  <sub>
+    Live 60-second domain diagnostics &amp; 10,500-brand AI readiness index at
+    <a href="https://ornitorank.me"><strong>ornitorank.me</strong></a>
+    · <a href="https://ornitorank.me/ornitorank-hero.mp4">Watch full 1080p MP4 walkthrough</a>
+  </sub>
+</p>
 
 </div>
 
@@ -17,91 +42,175 @@
 
 ## Why OrnitoRank?
 
-Most SEO/GEO tools either **dump a passive dashboard** (*"you were mentioned 14% of the time"*) or **hallucinate schema fields**. OrnitoRank ships the full engineering loop:
+Traditional SEO suites stop at blue-link backlinks, while passive AI visibility trackers charge **$300+/month** just to show a percentage chart (*"your brand appeared in 14% of prompts"*) without shipping a single fix.
 
-| Capability | Passive AI Trackers | Static Audit Scripts | **OrnitoRank (`ornito`)** |
+**OrnitoRank closes the entire AI Search Intelligence engineering loop:** diagnose crawler & schema gaps deterministically, compile zero-hallucination fixes straight from your live DOM/API state, prove AI traffic with zero-cookie Edge telemetry, and monitor every deploy for 14 days.
+
+| Capability | Legacy SEO Suites | Passive GEO Dashboards ($300+/mo) | **OrnitoRank (`ornito` · MIT)** |
 | :--- | :---: | :---: | :---: |
-| **Search Bot vs. Training Bot Matrix** (`OAI-SearchBot` ≠ `GPTBot`) | Partial | Yes | **Yes** |
-| **6-Layer E-Commerce Compilation Gap & Zero-Hallucination JSON-LD** | No | No | **Yes** |
-| **Multi-Engine AI Visibility, SOMV & Citation Gaps** | Paid SaaS | No | **Yes (BYOK + $0 Import)** |
-| **Self-Driving Loop (Find → 1 Rolling Draft → 14-Day Rollback Watch)** | No | No | **Yes** |
-| **CLI + CI Gate (`--fail-under`) + Stdio MCP + Agent Skills** | No | Partial | **Yes** |
+| **Search Bot vs. Training Bot Matrix** (`OAI-SearchBot` ≠ `GPTBot`) | Partial | Partial | **Yes (100-pt Deterministic Rubric)** |
+| **6-Layer Schema Compilation Gap & Zero-Hallucination JSON-LD** | No | No | **Yes (`Organization`, `Software`, `Product`, `UCP`)** |
+| **Framework-Native Patches** (Next.js, Shopify, WordPress, ikas) | No | No | **Yes (Multi-File Bundle Ready for PR)** |
+| **Dual Edge Telemetry** (AI Bot Hits + Human Referrals from ChatGPT/Perplexity) | No | Rare / Paid | **Yes (0-Cookie Edge Middleware & CF Worker)** |
+| **Cross-Border AI Visibility, SOMV & Citation Gap Map** | No | SaaS Only | **Yes (Multi-Country `EN`/`DE`/`RU`/`TR` + $0 BYOK)** |
+| **Self-Driving SEO + GEO Loop** (`Find → 1 Rolling Draft → 14-Day Watch`) | No | No | **Yes (With Automated Rollback Alerts)** |
+| **CLI + GitHub Action CI Gate (`--fail-under`) + 9-Tool MCP + 5 Skills** | No | No | **Yes (MIT Open-Source Core)** |
 
 ---
 
-## Quick Start (30 Seconds)
+## Architecture
+
+OrnitoRank separates deterministic technical extraction from probabilistic LLM visibility evaluation so broken metadata, blocked search crawlers, or stripped JSON-LD never reach production.
+
+```mermaid
+flowchart LR
+    A["1. AUDIT<br/>robots.txt · JSON-LD · OpenGraph<br/>hreflang · sitemap · llms.txt · UCP"] --> B["2. 6-LAYER COMPILER<br/>HTML · JSON-LD · Microdata<br/>__NEXT_DATA__ · Shopify/Woo API"]
+    B --> C["3. FRAMEWORK FIXERS<br/>Next.js TSX · Shopify Liquid<br/>WordPress PHP · ikas Patches"]
+    C --> D["4. EDGE TELEMETRY<br/>AI Crawlers + Human Referrals<br/>chatgpt.com · perplexity.ai · claude.ai"]
+    D --> E["5. 14-DAY SELF-DRIVING LOOP<br/>GSC Strike Zone (pos 4–15)<br/>1 Rolling Draft → Regression Watch"]
+    E -->|Continuous CI & Drift Check| A
+```
+
+---
+
+## Core Capabilities
+
+| Module | Command / Tool | What It Delivers |
+| :--- | :--- | :--- |
+| **AI Search Readiness Auditor** | `ornito audit` | Scores live crawler access (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`) independently from training crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`), plus `noindex`/`nosnippet`, canonical, entity JSON-LD, `hreflang`, sitemap freshness, and advisory `/llms.txt`. |
+| **6-Layer Compilation Gap Compiler** | `ornito fix` | Extracts data already visible on your site (HTML DOM, JSON-LD, Microdata, OpenGraph, `__NEXT_DATA__`, `productDetailModel`, `ShopifyAnalytics`, Shopify/WooCommerce Store APIs, `/.well-known/ucp`) and compiles clean JSON-LD + CSV patches with GTIN check-digit validation. Never fabricates missing barcodes, prices, or reviews (`TRULY_MISSING`). |
+| **Framework-Native Patch Generator** | `ornito fix --framework` | Outputs drop-in multi-file bundles for **Next.js** (App Router TSX, `robots.ts`, `public/llms.txt`), **Shopify** (conditional Liquid snippets), **WordPress** (`mu-plugins` PHP + WooCommerce support), and **ikas**, plus repo auto-detection (`detect_repo_framework`). |
+| **Dual AI Bot & Referral Edge Telemetry** | `ornito telemetry` | Generates zero-cookie, zero-IP Next.js Edge Middleware and Cloudflare Worker snippets using `waitUntil` (0ms latency impact) that log both AI crawler visits and real human clicks arriving from `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `grok.com`, and `copilot.microsoft.com`. |
+| **Cross-Border AI Visibility & SOMV** | `ornito visibility` | Tracks Share of Model Voice (SOMV), rank, sentiment, and third-party citation sources across buyer/supplier country corridors (`EN`, `DE`, `RU`, `TR`) with SQLite historical drift and automatic multi-provider free LLM failover (`Groq → Cerebras → SambaNova → OpenRouter`) or Docker SearXNG grounding. |
+| **Self-Driving SEO + GEO Loop** | `ornito loop` | Combines Google Search Console striking-distance pages (positions 4–15) with technical/citation gaps into **one human-approved rolling draft**, enforces safety guardrails, and tracks 14-day post-publish metrics for `ROLLBACK_RECOMMENDED` alerts. |
+| **MCP Server & Agent Skills** | `ornito-mcp` / `skills/` | Exposes **9 stdio MCP tools** for Claude Code, Cursor, Antigravity, and Codex alongside **5 modular Agent Skills**. Includes `server.json` for the Official MCP Registry. |
+| **Ethical Benchmark & Prospector** | `ornito benchmark` / `ornito prospect` | Resumable JSONL-checkpointed crawling that strictly honors `robots.txt` (`OrnitoBot`), scores fixable opportunities, and generates visual HTML audit cards. |
+
+---
+
+## State of AI Search Readiness 2026 (10,500-Brand Benchmark)
+
+Using `ornito benchmark`, we audited **10,500 public domains** across 7 cohorts (`4,590` HTTP 200 reachable, `1,287` WAF-blocked, `216` disallowed by `robots.txt`, `4,407` timeouts/network errors). Every dataset record in `benchmarks/` is reproducible and excludes WAF blocks from mean readiness scores.
+
+### Key Empirical Findings (`4,590` Reachable Domains)
+
+- **Overall Readiness:** Mean reachable score is **84.7 / 100** (median **82.0 / 100**).
+- **The Entity JSON-LD Gap:** **53.1% (`2,437 / 4,590`)** of reachable websites still lack core **Entity JSON-LD** (`Organization`, `SoftwareApplication`, or `Product`).
+- **`/llms.txt` Adoption:** **11.7%** overall across non-disallowed probes — led sharply by **E-Commerce (`75.2%`)** and **SaaS (`74.7%`)** compared to mainstream Global Web (**`18.8%`** of reachable sites).
+- **Agentic Commerce (`/.well-known/ucp`):** Only **1.1%** global adoption across audited domains — a massive greenfield before AI shopping agents standardize catalog discovery.
+- **Accidental AI Search Blocking:** **264 reachable sites (`5.2%`)** actively block live AI search bots (`OAI-SearchBot`, `PerplexityBot`), while **9.2%** explicitly opt out of model training crawlers (`GPTBot`, `Google-Extended`).
+
+<details>
+<summary><strong>View Cohort Breakdown Across All 10,500 Audited Domains</strong></summary>
+
+| Cohort | Audited Domains | HTTP 200 Reachable | Mean Score |
+| :--- | :---: | :---: | :---: |
+| **Agencies (`agency`)** | 55 | 37 | **95.5 / 100** |
+| **AI Platforms (`ai`)** | 93 | 78 | **95.2 / 100** |
+| **Competitors (`competitors`)** | 22 | 19 | **93.6 / 100** |
+| **Indie SaaS (`indie_saas`)** | 78 | 72 | **93.2 / 100** |
+| **B2B SaaS (`saas`)** | 158 | 150 | **92.7 / 100** |
+| **E-Commerce (`ecommerce`)** | 139 | 109 | **92.2 / 100** |
+| **Global Web (`global_web`)** | 9,955 | 4,125 | **83.7 / 100** |
+| **Total Benchmark** | **10,500** | **4,590** | **84.7 / 100** |
+
+Reproduce the ethical benchmark on your own target list:
+
+```bash
+ornito benchmark --workers 10 --checkpoint .ornito/checkpoint.jsonl --out-dir benchmarks/state-of-ai-search-2026
+```
+
+</details>
+
+---
+
+## Quick Start
+
+### Install
 
 ```bash
 pip install ornitorank
-# or from source:
-pip install -e .
+# or install from source with dev tools:
+git clone https://github.com/emirflux/ornitorank.git
+cd ornitorank
+pip install -e ".[dev]"
 ```
 
-### 1. Audit any URL or local HTML file (with CI Gate & SVG Badge)
+### Run Your First Audit & CI Gate
 
 ```bash
-# Audit an e-commerce PDP or SaaS landing page
+# Audit an e-commerce product page and export Markdown, HTML report, and SVG badge
 ornito audit examples/sample_product.html --markdown report.md --html report.html --badge badge.svg
 
-# Fail a GitHub PR / deploy if score drops below 80
+# Enforce a minimum score gate in pull requests or deploys (exits with code 2 if < 80)
 ornito audit https://ornitorank.me --fail-under 80
 ```
 
-### 2. Compile a Zero-Hallucination JSON-LD or Framework-Specific Fix
+### Add the GitHub Action CI Gate
 
-Detects your **Compilation Gaps** (data already visible in HTML, Microdata, `__NEXT_DATA__`, or Shopify/WooCommerce JSON that never made it into `application/ld+json`) and compiles a validated patch—never inventing missing `GTIN`s or fake reviews:
+Prevent accidental `robots.txt` disallow regressions or stripped schema before merging to `main`:
+
+```yaml
+- name: OrnitoRank AI Search Readiness Gate
+  uses: emirflux/ornitorank@v0.2.0
+  with:
+    url: https://your-staging-site.example
+    fail-under: 80
+```
+
+<details>
+<summary><strong>1. Compile Zero-Hallucination Catalog & Framework Fixes (Next.js, Shopify, WordPress, ikas)</strong></summary>
 
 ```bash
-# Single JSON-LD & catalog CSV patch
+# Extract visible & embedded product truth into validated JSON-LD + merchant CSV
 ornito fix examples/sample_product.html --out fix.jsonld --csv fix.csv
 
-# Drop-in multi-file bundle tailored to your stack (Next.js, Shopify, WordPress, ikas)
+# Generate a drop-in multi-file bundle for your stack
 ornito fix https://your-site.com --framework nextjs --block-training-bots --out-dir ./ornito-patch
 ```
 
-### 2b. Track Live AI Bot Crawls (3-Line Edge Telemetry)
+Supported `--framework` targets: `nextjs`, `shopify`, `wordpress`, `ikas`.
 
-See when `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, or `GPTBot` hit your routes (zero IPs or cookies stored):
+</details>
+
+<details>
+<summary><strong>2. Deploy Zero-Cookie Edge Telemetry (AI Bot Hits + Human AI Referrals)</strong></summary>
 
 ```bash
+# Generate Next.js Edge Middleware or Cloudflare Worker snippet
 ornito telemetry snippet your-site.com --target nextjs --out src/middleware.ts
 ornito telemetry snippet your-site.com --target cloudflare --out ornito-ai-bot-worker.ts
+
+# Test bot & AI search referral classification locally
 ornito telemetry classify "Mozilla/5.0; compatible; OAI-SearchBot/1.0"
+ornito telemetry referral "https://chatgpt.com/?q=best+geo+tool"
 ```
 
-### 3. Run the Self-Driving SEO + GEO Loop
+</details>
+
+<details>
+<summary><strong>3. Run the 14-Day Self-Driving SEO + GEO Loop</strong></summary>
 
 ```bash
-# 1. Find striking-distance GSC pages (pos 4-15) + technical/citation opportunities
+# 1. Merge GSC striking-distance queries (pos 4-15) with technical & citation gaps
 ornito loop find --gsc examples/example_gsc.csv --brand AcmeCloud --out .ornito/opps.json
 
-# 2. Consolidate safe fixes into ONE rolling draft (guardrails quarantine unsafe edits)
+# 2. Consolidate safe updates into ONE human-reviewable rolling draft
 ornito loop draft --opportunities .ornito/opps.json --id weekly-001 --out-dir .ornito/drafts
 
-# 3. Review .ornito/drafts/weekly-001.md and approve
+# 3. Approve explicitly after reviewing .ornito/drafts/weekly-001.md
 ornito loop approve --draft .ornito/drafts/weekly-001.json --by founder
 
-# 4. Register & evaluate 14-day post-publish watch (flags ROLLBACK_RECOMMENDED on regressions)
+# 4. Register & evaluate 14-day regression watch
 ornito loop watch --db .ornito/loop.db --register --draft-id weekly-001 --url https://acmecloud.example/features --baseline-clicks 120 --baseline-impressions 1500 --schemas softwareapplication
 ```
 
-### 4. Track AI Search Visibility, SOMV & Citation Gaps ($0 Offline Import or BYOK)
+</details>
 
-```bash
-ornito visibility \
-  --profile examples/example_brand_profile.json \
-  --import examples/example_visibility_responses.json \
-  --db .ornito/visibility.db \
-  --json
-```
+<details>
+<summary><strong>4. Connect the 9-Tool MCP Server & Agent Skills (Claude Code, Cursor, Antigravity, Codex)</strong></summary>
 
----
-
-## Use with Coding Agents (MCP & Skills)
-
-### Stdio MCP Server (Claude Code, Cursor, Antigravity, Codex)
-
-Add OrnitoRank to your MCP config:
+Add OrnitoRank to your MCP client configuration (or run `uvx ornitorank` via `server.json`):
 
 ```json
 {
@@ -113,68 +222,117 @@ Add OrnitoRank to your MCP config:
 }
 ```
 
-Exposed MCP tools (9 total):
-- `ornito_audit_url` / `ornito_audit_html`
-- `ornito_compile_fix`
-- `ornito_compile_framework_fix` (Next.js, Shopify, WordPress, ikas)
-- `ornito_telemetry_snippet` (Next.js Edge Middleware & Cloudflare Worker)
+**Exposed MCP Tools (9):**
+- `ornito_audit_url` · `ornito_audit_html`
+- `ornito_compile_fix` · `ornito_compile_framework_fix`
+- `ornito_telemetry_snippet`
 - `ornito_analyze_visibility`
 - `ornito_loop_find_and_draft`
 - `ornito_generate_badge`
 - `ornito_prospect_domain`
 
-### Agent Skills (`skills/`)
+**Agent Skills (`skills/`):** Copy any directory under `skills/` (`ornito-audit`, `ornito-fixers`, `ornito-telemetry`, `ornito-visibility`, `ornito-self-driving`) into `~/.claude/skills/` or `.agents/skills/`.
 
-Copy `skills/ornito-audit`, `skills/ornito-self-driving`, or `skills/ornito-visibility` into your agent's skills directory (`~/.claude/skills/` or `.agents/skills/`).
+</details>
+
+<details>
+<summary><strong>5. Track Multi-Engine Visibility & Cross-Border Citation Corridors</strong></summary>
+
+```bash
+ornito visibility \
+  --profile examples/example_brand_profile.json \
+  --import examples/example_visibility_responses.json \
+  --db .ornito/visibility.db \
+  --json
+```
+
+Generates `corridor_source_map` across buyer/supplier language corridors (`EN`, `DE`, `RU`, `TR`) showing cited vs. absent third-party sources.
+
+</details>
 
 ---
 
-## GitHub Actions CI Gate + README Badge
+## Repository & Package Structure
 
-Block broken meta tags, blocked AI search bots, or stripped JSON-LD before they hit production:
-
-```yaml
-- name: OrnitoRank GEO & SEO Gate
-  uses: emirflux/ornitorank@v0.2.0
-  with:
-    url: https://your-staging-site.example
-    fail-under: 80
-```
-
-Generate an SVG score badge for your README:
-
-```bash
-ornito badge 94 -o badge.svg --label "Ornito AI Score"
+```text
+ornitorank/
+├── .github/
+│   ├── ISSUE_TEMPLATE/         # Bug & feature request templates
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/ci.yml        # Automated pytest matrix (Python 3.11 & 3.12)
+├── assets/                     # Theme-aware brand logos & README demo GIF
+├── benchmarks/
+│   └── state-of-ai-search-2026/
+│       ├── REPORT.md           # Full benchmark methodology & empirical breakdown
+│       ├── dataset.csv         # Reproducible CSV results
+│       └── dataset.json        # Structured JSON audit records
+├── examples/                   # Sample product HTML, GSC CSV, brand profile, AI responses
+├── skills/                     # 5 standalone Agent Skills (SKILL.md)
+│   ├── ornito-audit/
+│   ├── ornito-fixers/
+│   ├── ornito-self-driving/
+│   ├── ornito-telemetry/
+│   └── ornito-visibility/
+├── src/ornito/
+│   ├── audit/
+│   │   ├── geo_readiness.py    # 100-pt deterministic GEO/SEO rubric & bot matrix
+│   │   ├── unified.py          # Auto mode router (GEO-only vs E-Commerce Catalog)
+│   │   └── catalog/            # 6-layer extraction, GTIN validator, drift, UCP checker
+│   ├── benchmark/              # Resumable ethical crawler & cohort report generator
+│   ├── fixers/                 # Next.js, Shopify, WordPress, ikas patch compiler
+│   ├── loop/                   # GSC loader, opportunity finder, guardrail drafter, 14-day watcher
+│   ├── prospect/               # Opportunity scorer & outreach card renderer
+│   ├── reports/                # Markdown/HTML audit reports & SVG badge generator
+│   ├── telemetry/              # AI bot & human referral classifiers + Edge Middleware generators
+│   ├── visibility/             # SOMV, cross-border corridor map & free multi-LLM failover
+│   ├── cli.py                  # Unified `ornito` CLI entrypoint
+│   └── mcp_server.py           # 9-tool stdio MCP server (`ornito-mcp`)
+├── tests/                      # 57 deterministic unit & integration tests (pytest)
+├── action.yml                  # Reusable GitHub Action CI gate
+├── server.json                 # Official MCP Registry manifest
+├── pyproject.toml              # Package metadata & entrypoints
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE                     # MIT License
 ```
 
 ---
 
 ## Safety Guardrails & Honest Metrics
 
-- **No AI ranking guarantees:** AI answers vary across prompts; OrnitoRank focuses on deterministic technical readiness, evidence-backed citation gap analysis, and repeatable trend tracking.
-- **Training vs. Search bots:** Blocking `GPTBot` or `Google-Extended` does not penalize your search readiness score when `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, and `Googlebot` are allowed.
-- **Hard loop guardrails:** The Self-Driving drafter refuses to auto-modify `robots.txt` disallow rules, delete live pages, alter tracking scripts, or fabricate missing barcodes (`TRULY_MISSING`).
+- **No fake ranking guarantees:** AI answers are stochastic; OrnitoRank guarantees deterministic crawler readiness, verified schema compilation, and repeatable citation-gap measurement.
+- **Strict zero-hallucination boundary:** Missing identifiers (`GTIN`, `SKU`, `price`, `reviews`) are flagged as `TRULY_MISSING`—never guessed or synthesized into JSON-LD.
+- **Hard Self-Driving Loop guardrails:** The automated drafter refuses to overwrite `robots.txt` disallow policies, delete live pages, alter analytics tags, or rewrite brand claims without human review.
+- **Polite crawling:** `ornito benchmark` and `ornito audit` identify clearly as `OrnitoBot` and strictly respect `robots.txt`.
 
 ---
 
-## State of AI Search Readiness 2026 (10,500-Brand Live Benchmark)
+## Roadmap
 
-We audited **10,500 public domains** across SaaS, AI, E-Commerce, Agencies, Indie SaaS, Competitors, and mainstream Global Web (`4,590` HTTP 200 reachable, `1,287` WAF-blocked, `216` `robots.txt` disallowed) using `ornito benchmark`:
-
-- **Overall Readiness & Tech Gap:** Mean reachable score is **84.7/100** (median **82.0/100**). While `ai` (`95.2/100`) and `saas` (`92.7/100`) cohorts lead, mainstream **`global_web` domains average `83.7/100`**.
-- **2,437 / 4,590** reachable sites (**53.1%**) are still missing core **Entity JSON-LD** (`Organization` / `SoftwareApplication` / `Product`).
-- **`/llms.txt` adoption** is **11.7%** globally across all non-disallowed probes, while **264 reachable sites** block live AI search bots and **9.2%** of audited domains opt out of training bots (`GPTBot` / `Google-Extended`).
-
-Reproduce or scale the benchmark ethically (`robots.txt`-compliant) anytime:
-
-```bash
-ornito benchmark --workers 10 --checkpoint .ornito/checkpoint.jsonl --out-dir benchmarks/state-of-ai-search-2026
-```
+- [x] Deterministic 100-pt GEO auditor (`OAI-SearchBot` vs. `GPTBot` separation)
+- [x] 6-layer Schema Compilation Gap compiler + framework fixers (`Next.js`, `Shopify`, `WordPress`, `ikas`)
+- [x] Dual Edge telemetry (AI crawler hits + cookie-free human referrals from AI search)
+- [x] 9-tool stdio MCP server + 5 Agent Skills + GitHub Action CI gate (`--fail-under`)
+- [x] 10,500-domain empirical benchmark & public searchable index at [ornitorank.me](https://ornitorank.me)
+- [ ] Automated GitHub Pull Request regression comment tables (`v0.2.1`)
+- [ ] Competitor page-type gap diagnostics (`/vs/`, `/integrations/`, case-study coverage)
+- [ ] Official MCP Registry + Glama.ai + PyPI ecosystem publishing
 
 ---
 
-## Hosted Cloud & Live Benchmarks
+## Hosted Cloud & Live Platform
 
-Need zero-setup 24/7 Google Search Console OAuth, scheduled multi-engine visibility runs, live competitor benchmarks, and white-label client reports? Visit **[ornitorank.me](https://ornitorank.me)**.
+Need zero-setup 24/7 Google Search Console monitoring, scheduled multi-engine visibility runs, automated framework PRs, white-label client audits (`audit.youragency.com`), and hosted Edge telemetry?
+
+Visit **[ornitorank.me](https://ornitorank.me)** (`$0` MIT Open-Source · `$29/mo` Pro Deploy Insurance · `$99/mo` White-Label Agency).
+
+---
+
+## Contributing & License
+
+Contributions, bug reports, and new framework extractors are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+Released under the **[MIT License](LICENSE)** · Copyright © 2026 OrnitoRank.
 
 <!-- mcp-name: io.github.emirflux/ornitorank -->
