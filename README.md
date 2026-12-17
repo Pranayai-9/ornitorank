@@ -64,11 +64,7 @@ Traditional SEO suites stop at blue-link backlinks, while passive AI visibility 
 OrnitoRank separates deterministic technical extraction from probabilistic LLM visibility evaluation so broken metadata, blocked search crawlers, or stripped JSON-LD never reach production.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-light.svg" />
-    <img alt="OrnitoRank AI Search Intelligence Architecture" src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture-dark.svg" width="100%" />
-  </picture>
+  <img alt="OrnitoRank AI Search Intelligence Architecture" src="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/architecture.png" width="100%" />
 </p>
 
 ---
