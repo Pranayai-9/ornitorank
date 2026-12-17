@@ -2,6 +2,12 @@
 
 All notable changes to `ornitorank` are documented in this file.
 
+## [0.2.1] - 2026-12-17
+
+### Added
+- **GitHub Action Auto PR Scorecards (`action.yml`):** Added `comment-on-pr: true` (via `actions/github-script@v7`) to automatically post and update idempotent AI Search CI Gate scorecards on Pull Requests (`<!-- ornitorank-pr-gate -->`), plus `grade` and `passed` action outputs and purple `shield` Marketplace branding.
+- **PR Scorecard CLI Renderer (`ornito audit --pr-comment`):** Added `render_pr_comment()` in `ornito.reports.renderer` to emit clean PR scorecard Markdown with bot matrix, top findings, and 1-liner fix commands.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

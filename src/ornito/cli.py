@@ -30,7 +30,11 @@ from ornito.loop.watcher import evaluate_watch, register_watch
 from ornito.mcp_server import main as mcp_main
 from ornito.prospect import prospect_targets
 from ornito.reports.badge import render_score_badge_svg
-from ornito.reports.renderer import render_html_report, render_markdown_report
+from ornito.reports.renderer import (
+    render_html_report,
+    render_markdown_report,
+    render_pr_comment,
+)
 from ornito.telemetry import classify_ai_referral, classify_bot, generate_telemetry_snippet
 from ornito.visibility.engine import process_and_persist
 
@@ -48,6 +52,11 @@ def _cmd_audit(args: argparse.Namespace) -> int:
 
     if args.markdown:
         Path(args.markdown).write_text(render_markdown_report(report), encoding="utf-8")
+    if getattr(args, "pr_comment", None):
+        Path(args.pr_comment).write_text(
+            render_pr_comment(report, fail_under=args.fail_under),
+            encoding="utf-8",
+        )
     if args.html:
         Path(args.html).write_text(render_html_report(report), encoding="utf-8")
     if args.badge:
@@ -326,6 +335,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--mode", choices=["auto", "geo", "ecommerce"], default="auto")
     p_audit.add_argument("--json", action="store_true", help="Output full JSON report")
     p_audit.add_argument("--markdown", help="Write Markdown report to path")
+    p_audit.add_argument("--pr-comment", help="Write upsert-ready GitHub PR comment Markdown to path")
     p_audit.add_argument("--html", help="Write self-contained HTML report to path")
     p_audit.add_argument("--badge", help="Write SVG score badge to path")
     p_audit.add_argument("--fail-under", type=int, default=None, help="Exit with code 2 if score < N (CI gate)")

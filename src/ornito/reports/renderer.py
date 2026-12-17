@@ -6,6 +6,74 @@ import json
 
 from ornito.audit.unified import UnifiedAuditReport
 
+PR_COMMENT_MARKER = "<!-- ornitorank-pr-gate -->"
+
+
+def render_pr_comment(
+    report: UnifiedAuditReport,
+    fail_under: int | None = None,
+) -> str:
+    """Render an idempotent GitHub Pull Request scorecard comment."""
+    score = int(report.overall_score)
+    passed = True if fail_under is None else score >= fail_under
+    status_badge = "PASS" if passed else "FAIL"
+    status_emoji = "✅" if passed else "❌"
+
+    search_bots = list(report.geo.search_bots.values())
+    allowed_count = sum(1 for b in search_bots if b.allowed)
+    total_bots = len(search_bots)
+
+    entity_label = (
+        f"Verified (`{', '.join(report.geo.schema_types[:3])}`)"
+        if report.geo.has_entity_schema and report.geo.schema_types
+        else ("Verified" if report.geo.has_entity_schema else "Missing (`-18 pts`)")
+    )
+    llms_label = "Published" if report.geo.has_llms_txt else "Not found (`0 pt` advisory)"
+    gate_label = (
+        f"{'Passed' if passed else 'Failed'} (`--fail-under {fail_under}`)"
+        if fail_under is not None
+        else "Informational (no threshold set)"
+    )
+
+    lines: list[str] = [
+        PR_COMMENT_MARKER,
+        f"### {status_emoji} OrnitoRank AI Search CI Gate — {status_badge} (`{score}/100` · Grade `{report.grade}`)",
+        "",
+        f"Target audited: `{report.url}` (`mode={report.mode_used}`)",
+        "",
+        "| Signal | Status |",
+        "| :--- | :--- |",
+        f"| **AI Search Bots Allowed** (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`) | `{allowed_count}/{total_bots}` open |",
+        f"| **Entity JSON-LD** | {entity_label} |",
+        f"| **`/llms.txt` Guide** | {llms_label} |",
+        f"| **CI Gate** | {gate_label} |",
+        "",
+    ]
+
+    if report.top_findings:
+        lines.append("#### Top Findings")
+        lines.append("")
+        for idx, f in enumerate(report.top_findings[:6], start=1):
+            lines.append(
+                f"{idx}. **[{f.get('severity')}] `{f.get('code')}`** — {f.get('message')}  \n"
+                f"   *Fix:* {f.get('recommendation')}"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "#### Quick 1-Liner Fix",
+            "",
+            "```bash",
+            f"ornito fix {report.url} --framework nextjs --out-dir ./ornito-patch",
+            "```",
+            "",
+            "---",
+            "<sub>Powered by <a href=\"https://github.com/emirflux/ornitorank\">OrnitoRank</a> (MIT) · <a href=\"https://ornitorank.me\">Live Index</a></sub>",
+        ]
+    )
+    return "\n".join(lines)
+
 
 def render_markdown_report(report: UnifiedAuditReport) -> str:
     """Render a compact Markdown audit report suitable for GitHub PR comments & Step Summaries."""

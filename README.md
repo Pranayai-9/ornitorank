@@ -8,18 +8,19 @@
   </picture>
 </a>
 
-### Open-Source AI Search Intelligence, Deterministic Schema Compiler & Self-Driving GEO Engine
+### Lighthouse for AI Search — Deterministic GEO/SEO CI Gate, Zero-Hallucination Schema Compiler & 9-Tool MCP Server
 
-**Measure, fix, and monitor how ChatGPT, Perplexity, Claude, and Google AI Overviews discover, trust, and cite your brand.**
+**Catch blocked `OAI-SearchBot` rules, stripped JSON-LD, and AI crawler regressions in CI/CD, Claude Code, and Cursor — before they hit production.**
 
 [![CI](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/ornitorank?color=6d38f5)](https://pypi.org/project/ornitorank/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-0f0d24.svg)](https://github.com/emirflux/ornitorank/releases/tag/v0.2.0)
+[![Release v0.2.1](https://img.shields.io/badge/Release-v0.2.1-0f0d24.svg)](https://github.com/emirflux/ornitorank/releases)
 [![MCP 9 Tools](https://img.shields.io/badge/MCP-9%20Tools%20(stdio)-10B981.svg)](server.json)
 [![Glama MCP](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
 [![10.5K Benchmark](https://img.shields.io/badge/Audited-10%2C500%20Domains-0284c7.svg)](benchmarks/state-of-ai-search-2026/REPORT.md)
-[![Live Index](https://img.shields.io/badge/Live%20Platform-ornitorank.me-16a34a.svg)](https://ornitorank.me)
+[![OrnitoRank Score](https://ornitorank.me/api/badge/ornitorank.me)](https://ornitorank.me/brand/ornitorank.me)
 
 [Demo](#-product-demo) · [Why OrnitoRank](#-why-ornitorank) · [Architecture](#-architecture) · [Capabilities](#-core-capabilities) · [10.5K Benchmark](#-state-of-ai-search-readiness-2026-10500-brand-benchmark) · [Quick Start](#-quick-start) · [Structure](#-repository--package-structure) · [Roadmap](#-roadmap)
 
@@ -142,17 +143,37 @@ ornito audit examples/sample_product.html --markdown report.md --html report.htm
 ornito audit https://ornitorank.me --fail-under 80
 ```
 
-### Add the GitHub Action CI Gate
+### Add the GitHub Action CI Gate (With Auto PR Scorecard)
 
-Prevent accidental `robots.txt` disallow regressions or stripped schema before merging to `main`:
+Prevent accidental `robots.txt` disallow regressions or stripped schema before merging to `main`, and automatically post/update an AI Search Scorecard on every Pull Request:
 
 ```yaml
-- name: OrnitoRank AI Search Readiness Gate
-  uses: emirflux/ornitorank@v0.2.0
-  with:
-    url: https://your-staging-site.example
-    fail-under: 80
+permissions:
+  contents: read
+  pull-requests: write
+
+steps:
+  - name: OrnitoRank AI Search CI Gate
+    uses: emirflux/ornitorank@v0.2.1
+    with:
+      url: https://your-staging-site.example
+      fail-under: 80
+      comment-on-pr: true
 ```
+
+<details>
+<summary><strong>Preview: Automatic GitHub PR Scorecard Comment</strong></summary>
+
+> ### ✅ OrnitoRank AI Search CI Gate — PASS (`100/100` · Grade `A`)
+>
+> | Signal | Status |
+> | :--- | :--- |
+> | **AI Search Bots Allowed** (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`) | `4/4` open |
+> | **Entity JSON-LD** | Verified (`Organization`, `SoftwareApplication`) |
+> | **`/llms.txt` Guide** | Published |
+> | **CI Gate** | Passed (`--fail-under 80`) |
+
+</details>
 
 <details>
 <summary><strong>1. Compile Zero-Hallucination Catalog & Framework Fixes (Next.js, Shopify, WordPress, ikas)</strong></summary>
@@ -320,9 +341,9 @@ ornitorank/
 - [x] Dual Edge telemetry (AI crawler hits + cookie-free human referrals from AI search)
 - [x] 9-tool stdio MCP server + 5 Agent Skills + GitHub Action CI gate (`--fail-under`)
 - [x] 10,500-domain empirical benchmark & public searchable index at [ornitorank.me](https://ornitorank.me)
-- [ ] Automated GitHub Pull Request regression comment tables (`v0.2.1`)
+- [x] Automated GitHub Pull Request regression comment tables (`v0.2.1`)
 - [ ] Competitor page-type gap diagnostics (`/vs/`, `/integrations/`, case-study coverage)
-- [ ] Official MCP Registry + Glama.ai + PyPI ecosystem publishing
+- [x] PyPI + Glama.ai ecosystem publishing (`v0.2.0` live)
 
 ---
 

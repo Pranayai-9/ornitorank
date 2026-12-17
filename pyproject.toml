@@ -4,13 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ornitorank"
-version = "0.2.0"
+version = "0.2.1"
 description = "Open-source Lighthouse, Deterministic Fix Compiler & Self-Driving Growth Agent for AI Search (GEO) and SEO."
 readme = "README.pypi.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "OrnitoRank", email = "hello@ornitorank.me" }]
-keywords = ["seo", "geo", "aeo", "ai-search", "json-ld", "mcp", "claude-code", "agent-skills", "ecommerce"]
+authors = [{ name = "OrnitoRank", email = "team@ornitorank.me" }]
+keywords = [
+  "seo",
+  "geo",
+  "aeo",
+  "ai-search",
+  "json-ld",
+  "mcp",
+  "mcp-server",
+  "claude-code",
+  "cursor",
+  "nextjs",
+  "github-action",
+  "ci-cd",
+  "cli",
+  "developer-tools",
+  "agent-skills",
+  "ecommerce",
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
