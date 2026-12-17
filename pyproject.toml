@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ornitorank"
 version = "0.2.0"
 description = "Open-source Lighthouse, Deterministic Fix Compiler & Self-Driving Growth Agent for AI Search (GEO) and SEO."
-readme = "README.md"
+readme = "README.pypi.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [{ name = "OrnitoRank", email = "hello@ornitorank.me" }]

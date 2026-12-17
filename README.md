@@ -17,6 +17,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-0f0d24.svg)](https://github.com/emirflux/ornitorank/releases/tag/v0.2.0)
 [![MCP 9 Tools](https://img.shields.io/badge/MCP-9%20Tools%20(stdio)-10B981.svg)](server.json)
+[![Glama MCP](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
 [![10.5K Benchmark](https://img.shields.io/badge/Audited-10%2C500%20Domains-0284c7.svg)](benchmarks/state-of-ai-search-2026/REPORT.md)
 [![Live Index](https://img.shields.io/badge/Live%20Platform-ornitorank.me-16a34a.svg)](https://ornitorank.me)
 
@@ -233,6 +234,13 @@ Add OrnitoRank to your MCP client configuration (or run `uvx ornitorank` via `se
 **Agent Skills (`skills/`):** Copy any directory under `skills/` (`ornito-audit`, `ornito-fixers`, `ornito-telemetry`, `ornito-visibility`, `ornito-self-driving`) into `~/.claude/skills/` or `.agents/skills/`.
 
 </details>
+
+### Try Online on Glama (MCP Inspector)
+
+[![OrnitoRank MCP server](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
+
+- Browse all **9 verified MCP tools** and inspect the live server quality score on [Glama.ai](https://glama.ai/mcp/servers/emirflux/ornitorank).
+- Test prompts and tool calls directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector) before installing locally.
 
 <details>
 <summary><strong>5. Track Multi-Engine Visibility & Cross-Border Citation Corridors</strong></summary>
